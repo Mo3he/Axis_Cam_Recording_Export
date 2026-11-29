@@ -9,6 +9,8 @@
 
 Select and bulk-export SD card recordings from the camera's web interface.
 
+**[Visit the Homepage](https://mo3he.github.io/Axis_Cam_Recording_Export/)**
+
 > **Disclaimer:** Independent, community-developed ACAP package. Not an official
 > Axis product and not affiliated with, endorsed by, or supported by Axis
 > Communications AB. Use at your own risk.
