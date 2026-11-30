@@ -64,6 +64,20 @@ When the browser cannot decode a recording, the codec is shown in red and the
 player says so; the recording can still be exported and played in VLC or
 another desktop player.
 
+### Tested on
+
+Device tests of v0.2.1 (2026-11-30) on real cameras, by the
+[device-test harness](https://github.com/Mo3he/axis-acap-standards/blob/main/STANDARD.md):
+
+| Device | AXIS OS | Architecture | Result |
+|---|---|---|---|
+| AXIS P7304 Video Encoder | 11.11.238 | armv7hf | passed |
+| AXIS P3288-LV Dome Camera | 12.11.77 | aarch64 | passed |
+| AXIS D6310 Air Quality Sensor | 13.0.114 | aarch64 | passed |
+| AXIS M3098-LV Dome Camera | 13.0.114 | aarch64 | passed |
+
+Built from `main`, which matches the published release.
+
 ## Installation
 
 Download the EAP matching the camera architecture from the
