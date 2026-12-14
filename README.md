@@ -46,8 +46,6 @@ Select and bulk-export SD card recordings from the camera's web interface.
 | ACAP 4 | 11.11 - 13 | armv7hf | Supported |
 
 The app runs as the unprivileged `sdk` user. It does not require root access.
-Tested on an AXIS P3288-LV (ARTPEC-9) with AXIS OS 12.11 and H.264, H.265, and
-AV1 recordings.
 
 | Browser | Export | Save into a folder | Play H.264 | Play H.265 | Play AV1 |
 |---|---|---|---|---|---|
@@ -64,18 +62,7 @@ When the browser cannot decode a recording, the codec is shown in red and the
 player says so; the recording can still be exported and played in VLC or
 another desktop player.
 
-### Tested on
-
-Device tests of v0.2.1 (2026-11-30) on real cameras:
-
-| Device | AXIS OS | Architecture | Result |
-|---|---|---|---|
-| AXIS P7304 Video Encoder | 11.11.238 | armv7hf | passed |
-| AXIS P3288-LV Dome Camera | 12.11.77 | aarch64 | passed |
-| AXIS D6310 Air Quality Sensor | 13.0.114 | aarch64 | passed |
-| AXIS M3098-LV Dome Camera | 13.0.114 | aarch64 | passed |
-
-Built from `main`, which matches the published release.
+Tested on AXIS OS 11.11, 12.11 and 13.
 
 ## Installation
 
