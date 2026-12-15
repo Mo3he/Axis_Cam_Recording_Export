@@ -122,9 +122,10 @@ as a guide.
   the app in the Running state.
 - The page is served by the camera under `/local/Recording_Export/` and is
   only reachable after signing in to the camera.
-- All data comes from the camera's own VAPIX Edge Storage APIs
+- All data comes from the camera's own VAPIX APIs: the Edge Storage APIs
   (`/axis-cgi/disks/list.cgi`, `/axis-cgi/record/list.cgi`, and
-  `/axis-cgi/record/export/exportrecording.cgi`), called with the user's own
+  `/axis-cgi/record/export/exportrecording.cgi`) and `/axis-cgi/param.cgi`
+  (host name, model and serial number). They are called with the user's own
   session, so a user can only list and export what their account allows.
 - Nothing is stored on the camera, and recordings are never modified or
   deleted.
@@ -155,11 +156,6 @@ Docker or Podman is required; the Axis ACAP Native SDK image does the build.
 ./build.sh                 # aarch64 and armv7hf into ./releases
 ARCHES=aarch64 ./build.sh  # a single architecture
 ```
-
-### CI
-
-Every push builds both architectures and uploads the packages as workflow
-artifacts. Pushing a `v*` tag creates a release with the packages attached.
 
 ## Links
 
