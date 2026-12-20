@@ -87,6 +87,8 @@ There is nothing to configure. Everything is chosen on the page:
   the exported codec (H.264, H.265, or AV1) is the one the camera recorded
   with. To record in a different codec, change the stream profile used for
   recording in the camera settings.
+  AXIS OS 11.11 exports MKV only, so there the page offers MKV and plays
+  recordings as MKV; MP4 needs AXIS OS 12 or later.
 - **Save to:** *A folder I choose* streams each file straight into a folder and
   skips files that are already there (Chrome or Edge with the camera opened
   over HTTPS). *Browser downloads* saves each recording as a normal download;

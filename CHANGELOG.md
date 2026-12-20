@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- On AXIS OS 11.11, offer MKV only and play recordings as MKV: the camera
+  answers an MP4 export with HTTP 400 there.
+
 ## 0.2.1
 
 - Avoid incomplete regular-expression escaping when reading camera parameters
