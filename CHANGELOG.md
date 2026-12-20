@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 - 2026-12-20
 
+- Release 0.2.2.
 - On AXIS OS 11.11, offer MKV only and play recordings as MKV: the camera
   answers an MP4 export with HTTP 400 there.
 
