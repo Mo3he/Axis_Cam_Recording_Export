@@ -41,3 +41,4 @@ progress { width: 100%; margin-top: 12px; accent-color: var(--signal); }
 #status { margin: 8px 0 0; }
 #log { max-height: 200px; margin: 8px 0 0; padding-left: 20px; overflow: auto; }
 code { font: 12px var(--mono); }
+.help + .export { margin-top: 10px; }
