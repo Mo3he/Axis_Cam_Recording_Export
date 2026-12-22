@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.3 - 2026-12-22
 
+- Release 0.2.3.
 - New look for the app's page, like Event Engine and the camera's own pages: light
   and dark, and a layout for phones. All settings and functions are the same.
 - The page tells when there is a newer version, with a link to it, and has a
