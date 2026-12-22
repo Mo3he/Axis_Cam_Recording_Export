@@ -71,6 +71,10 @@ Download the EAP matching the camera architecture from the
 upload it in the camera web interface under **Apps -> Add app**, and start it.
 Open the app with **Apps -> Recording Export -> Open**.
 
+The settings page tells when there is a newer version. For that, the browser that
+shows the page (not the camera) asks GitHub for the newest release, at most once a day
+and when you press *Check for updates*.
+
 ## Configuration
 
 There is nothing to configure. Everything is chosen on the page:
