@@ -7,6 +7,8 @@
   and dark, and a layout for phones. All settings and functions are the same.
 - The page tells when there is a newer version, with a link to it, and has a
   *Check for updates* button. The browser asks GitHub at most once a day.
+- After an update, the browser fetches the page's new style and script files by itself.
+  Before, it could go on using the old ones, and the page looked wrong until a forced refresh.
 
 ## 0.2.2 - 2026-12-20
 
