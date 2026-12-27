@@ -21,7 +21,7 @@ const state = {
   recRates: new Map(), // recording id -> measured bytes per second from an export
   exportState: new Map(), // recording id -> { text, kind }
   camera: { name: location.hostname, model: "", serial: "", firmware: "" },
-  mp4: true, // false on AXIS OS 11.11, whose export makes MKV only
+  mp4: true, // false on a camera that exports MKV only
   anchor: null,
   sortDesc: true,
   abort: null,
@@ -200,19 +200,26 @@ async function loadCamera() {
       }
     }),
   );
-  setupFormats();
+  await setupFormats();
   updateTemplatePreview();
 }
 
-// AXIS OS 11.11 answers an MP4 export with HTTP 400 and exports MKV only.
-function setupFormats() {
-  const major = parseInt(state.camera.firmware, 10);
-  if (!(major < 12)) return;
+// Older AXIS OS versions export MKV only and answer an MP4 export with HTTP 400.
+// The camera lists the formats it can export; without that list, both stay.
+async function setupFormats() {
+  let formats;
+  try {
+    const doc = await fetchXml(`${RECORD}/export/capabilities.cgi?schemaversion=1`);
+    formats = [...doc.getElementsByTagName("ExportCapabilities")].map((item) => item.getAttribute("ExportFormat"));
+  } catch {
+    return;
+  }
+  if (!formats.includes("matroska") || formats.includes("mp4")) return;
   state.mp4 = false;
   const option = $("format").querySelector('option[value="mp4"]');
   if (option) option.remove();
   $("format").value = "matroska";
-  $("format-hint").textContent = `This camera runs AXIS OS ${state.camera.firmware}, which exports MKV only. MP4 needs AXIS OS 12 or later.`;
+  $("format-hint").textContent = "This camera exports MKV only. MP4 needs a newer AXIS OS.";
   $("format-hint").hidden = false;
 }
 
