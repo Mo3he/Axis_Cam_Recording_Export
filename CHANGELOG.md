@@ -3,6 +3,9 @@
 ## 0.2.4 - 2026-12-27
 
 - Release 0.2.4.
+- Recordings with G.711 or G.726 sound are saved and played as MKV, also when MP4 is
+  chosen. The camera can't put that sound into an MP4 and answered with an empty file,
+  so the export failed after three tries.
 - The page asks the camera which formats it can export. Before, it offered MP4 from
   AXIS OS 12 on, but AXIS OS 12.3 can export MKV only, so exports failed with HTTP 400.
 - On AXIS OS 11.11, which exports MKV only: when another disk was chosen while the

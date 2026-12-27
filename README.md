@@ -94,6 +94,9 @@ There is nothing to configure. Everything is chosen on the page:
   recording in the camera settings.
   Older AXIS OS versions, such as 11.11, export MKV only. The page asks the
   camera, and then offers MKV and plays recordings as MKV.
+  An MP4 can't hold G.711 or G.726 sound, so recordings with that sound are
+  always saved and played as MKV. For MP4 files with sound, set the camera's
+  audio encoding to AAC.
 - **Save to:** *A folder I choose* streams each file straight into a folder and
   skips files that are already there (Chrome or Edge with the camera opened
   over HTTPS). *Browser downloads* saves each recording as a normal download;

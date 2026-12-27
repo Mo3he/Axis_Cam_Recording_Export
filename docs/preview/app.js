@@ -11,6 +11,10 @@ const CODECS = {
   "video/x-av1": { label: "AV1", probe: 'video/mp4; codecs="av01.0.08M.08"' },
 };
 
+// Sound an MP4 file can't hold: for such a recording the camera answers an MP4 export
+// with an empty file. MKV holds it.
+const MKV_SOUND = { "audio/x-mulaw": "G.711", "audio/x-adpcm": "G.726" };
+
 const state = {
   recordings: [],
   shown: [],
@@ -163,6 +167,7 @@ function codecAdvice(rec) {
 function parseRecording(el) {
   const attr = (name) => el.getAttribute(name) || "";
   const video = el.getElementsByTagName("video")[0];
+  const audio = el.getElementsByTagName("audio")[0];
   return {
     id: attr("recordingid"),
     disk: attr("diskid"),
@@ -174,6 +179,7 @@ function parseRecording(el) {
     status: attr("recordingstatus"),
     mime: video ? video.getAttribute("mimetype") || "" : "",
     resolution: video ? video.getAttribute("resolution") || "" : "",
+    sound: audio ? audio.getAttribute("mimetype") || "" : "",
   };
 }
 
@@ -223,6 +229,13 @@ async function setupFormats() {
   $("format-hint").hidden = false;
 }
 
+function showSoundHint() {
+  if (!state.mp4) return; // the hint says already that all is MKV
+  const sounds = [...new Set(state.recordings.map((rec) => MKV_SOUND[rec.sound]).filter(Boolean))].sort();
+  $("format-hint").hidden = !sounds.length;
+  $("format-hint").textContent = sounds.length ? `Recordings with ${sounds.join(" or ")} sound are saved as MKV: an MP4 can't hold that sound.` : "";
+}
+
 async function loadDisks() {
   const doc = await fetchXml("/axis-cgi/disks/list.cgi?diskid=all");
   const select = $("disk");
@@ -259,6 +272,7 @@ async function loadRecordings() {
   }
   for (const id of [...state.selected]) if (!ids.has(id)) state.selected.delete(id);
   fillEvents();
+  showSoundHint();
   render();
   setStatus("");
   sampleRates();
@@ -594,6 +608,9 @@ function exportUrl(rec, format, range) {
   return `${RECORD}/export/exportrecording.cgi?${params}`;
 }
 
+// MP4 where it was asked for and can be made, otherwise MKV.
+const formatFor = (rec, wanted) => (wanted === "mp4" && state.mp4 && !MKV_SOUND[rec.sound] ? "mp4" : "matroska");
+
 const folderSupported = () => typeof window.showDirectoryPicker === "function";
 
 function setupDestination() {
@@ -724,16 +741,16 @@ async function exportOnce(job, directory, signal, onBytes) {
 }
 
 function buildJobs(items) {
-  const format = $("format").value;
-  const extension = format === "matroska" ? "mkv" : "mp4";
+  const wanted = $("format").value;
   const used = new Set();
   return items.map((rec, index) => {
     const range = exportRange(rec);
+    const format = formatFor(rec, wanted);
     const base = fileBase(rec, range, index + 1);
     let name = base;
     for (let k = 2; used.has(name.toLowerCase()); k++) name = `${base}_${k}`;
     used.add(name.toLowerCase());
-    return { rec, range, format, base: name, name: `${name}.${extension}` };
+    return { rec, range, format, base: name, name: `${name}.${format === "matroska" ? "mkv" : "mp4"}` };
   });
 }
 
@@ -945,7 +962,7 @@ async function loadAt(offset, autoplay) {
     base = actual ? Math.max(0, (actual - rec.start) / 1000) : offset;
   }
   player.base = base;
-  video.src = exportUrl(rec, state.mp4 ? "mp4" : "matroska", range);
+  video.src = exportUrl(rec, formatFor(rec, "mp4"), range);
   video.playbackRate = Number($("speed").value);
   if (autoplay) video.play().catch(() => {});
 }
