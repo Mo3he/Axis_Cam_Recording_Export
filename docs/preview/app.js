@@ -177,6 +177,8 @@ function parseRecording(el) {
   };
 }
 
+let cameraKnown = null; // loadCamera()'s promise
+
 // Viewers may not be allowed to read every group, so each is optional.
 async function loadCamera() {
   const groups = {
@@ -239,6 +241,7 @@ function fillEvents() {
 }
 
 async function loadRecordings() {
+  await cameraKnown; // the formats must be known before recordings can be exported
   const disk = $("disk").value;
   setStatus("Loading recordings...");
   const doc = await fetchXml(`${RECORD}/list.cgi?recordingid=all&diskid=${encodeURIComponent(disk)}`);
@@ -1131,10 +1134,9 @@ async function init() {
   $("retry").addEventListener("click", () => state.failed.length && runExport(state.failed, false));
   $("report").addEventListener("click", saveReport);
 
-  const camera = loadCamera();
+  cameraKnown = loadCamera();
   try {
     await loadDisks();
-    await camera; // the formats must be known before recordings can be exported
     await loadRecordings();
   } catch (error) {
     setStatus(`Could not load recordings: ${error.message}`, true);

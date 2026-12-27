@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- On AXIS OS 11.11, which exports MKV only: when another disk was chosen while the
+  page was still loading, it could ask for MP4, and the export failed with HTTP 400.
+  The list now waits until the page knows what the camera can export.
+
 ## 0.2.3 - 2026-12-22
 
 - Release 0.2.3.
